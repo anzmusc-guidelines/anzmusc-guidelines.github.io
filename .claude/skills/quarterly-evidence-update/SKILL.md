@@ -22,13 +22,13 @@ Every evidence search update touches **up to five locations**, all of which must
 
 | Location | What changes |
 |---|---|
-| **Card footer** | `card-updated` date text |
-| **Modal footer** | `Last updated: [Month YYYY]` |
+| **Card footer** | `card-updated` date text (`Evidence current to Mon YYYY`) |
+| **Modal footer** | `Evidence current to: [Month YYYY]` |
 | **Data tab** — Evidence Summaries list | New `<li>` entry added |
 | **Living Updates section** | New `update-entry` block (if applicable) |
 | **What's New section** | Gateway panel entry (only if recommendation text or factual content changed) |
 
-> **Key rule from project conventions:** The "Updated" date on cards/modals = the month of the latest evidence search, or the recommendation development month for new recommendations. Card, modal footer, and Data tab must always be consistent with each other.
+> **Key rule from project conventions:** The "Evidence current to" date on cards/modals = the month of the latest evidence search, or the recommendation development month for new recommendations. Card, modal footer, and Data tab must always be consistent with each other.
 
 ---
 
@@ -46,8 +46,8 @@ Confirm:
 > which are awaiting living network meta-analysis updates) show an `Update in progress` badge
 > (`<span class="card-updated card-updated-pending">`) on the card and modal footer instead of a date,
 > plus a `<span class="pending-note">…</span>` in the modal footer. When that update is published,
-> **remove the placeholder**: change both spans back to `<span class="card-updated">Updated Mon YYYY</span>`
-> / `<span class="card-updated">Last updated: Month YYYY</span>` and delete the `pending-note` span.
+> **remove the placeholder**: change both spans back to `<span class="card-updated">Evidence current to Mon YYYY</span>`
+> / `<span class="card-updated">Evidence current to: Month YYYY</span>` and delete the `pending-note` span.
 > `verify_site.py` warns while a placeholder is in place and errors if only one of card/modal carries it.
 > See `.claude/site-decisions.md` §3.
 
@@ -85,10 +85,10 @@ Find the recommendation card. Update the `card-updated` span:
 
 ```html
 <!-- Before -->
-<span class="card-updated">Updated Jan 2026</span>
+<span class="card-updated">Evidence current to Jan 2026</span>
 
 <!-- After (example: March 2026 search) -->
-<span class="card-updated">Updated Mar 2026</span>
+<span class="card-updated">Evidence current to Mar 2026</span>
 ```
 
 **Date format:** Abbreviated month + full year. Use standard 3-letter abbreviations: Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec.
@@ -97,14 +97,14 @@ Find the recommendation card. Update the `card-updated` span:
 
 ## Step 4: Update the modal footer
 
-Find the matching modal. Update the `Last updated:` span in `.modal-footer-left`:
+Find the matching modal. Update the `Evidence current to:` span in `.modal-footer-left`:
 
 ```html
 <!-- Before -->
-<span class="card-updated">Last updated: January 2026</span>
+<span class="card-updated">Evidence current to: January 2026</span>
 
 <!-- After -->
-<span class="card-updated">Last updated: March 2026</span>
+<span class="card-updated">Evidence current to: March 2026</span>
 ```
 
 **Date format here:** Full month name + full year (different from card — card uses abbreviated month).
@@ -270,4 +270,4 @@ If no `whats-new-item` exists yet for this recommendation, add one following the
 - [ ] Original panel language untouched
 - [ ] `verify_site.py` passes with no errors
 - [ ] Changes on a branch with a PR opened — not pushed to `main`
-- [ ] Evidence Tables Google Doc updated (Sam/Vanessa — manual step; Doc ID: `1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw`)
+- [ ] Adult only: Evidence Tables Google Doc updated (Sam/Vanessa — manual step; Doc ID: `1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw`). JIA has no Google Doc — Vanessa's `JIA LGL Search Updates for website.xlsx` is the record; match it exactly

@@ -66,7 +66,7 @@ These may be provided in a separate document (Google Doc or uploaded file). If r
 
 **D. Dates & Panel**
 - [ ] Panel meeting date (full date, e.g. "6 March 2026")
-- [ ] Development month/year (= panel meeting month for new recs — used as "Updated" date)
+- [ ] Development month/year (= panel meeting month for new recs — used as the "Evidence current to" date)
 - [ ] Panel members list with titles and roles
 
 **E. Links**
@@ -314,12 +314,12 @@ Modals are placed after the closing `</main>` tag and before the `<footer>`, in 
 
 ---
 
-## Step 7: "Updated" date for new recommendations
+## Step 7: "Evidence current to" date for new recommendations
 
-For new recommendations, the card and modal "Updated" date = the **month of recommendation development** (i.e. the panel meeting month), not an evidence search date.
+For new recommendations, the card and modal "Evidence current to" date = the **month of recommendation development** (i.e. the panel meeting month), not an evidence search date.
 
-- Card: `<span class="card-updated">Updated [Abbrev Month] [YYYY]</span>`
-- Modal footer: `<span class="card-updated">Last updated: [Full Month] [YYYY]</span>`
+- Card: `<span class="card-updated">Evidence current to [Abbrev Month] [YYYY]</span>`
+- Modal footer: `<span class="card-updated">Evidence current to: [Full Month] [YYYY]</span>`
 
 ---
 

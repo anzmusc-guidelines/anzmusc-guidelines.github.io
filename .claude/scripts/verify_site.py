@@ -16,7 +16,7 @@ Guideline pages (adult/index.html, jia/index.html):
   E  no two cards open the same modal; no duplicate modal ids; no orphan modals
   E  recommendation ids form a contiguous sequence (rec-0.. / jia-rec-1..)
   E  card category ~ modal category (one contains the other); card title ~ modal title
-  E  card "Updated Mon YYYY" == modal footer "Last updated: Month YYYY"
+  E  card "Evidence current to Mon YYYY" == modal footer "Evidence current to: Month YYYY"
      (or BOTH read "Update in progress" via .card-updated-pending - the placeholder used
       while a living NMA update is being finalised; see site-decisions.md)
   E  switchTab() calls and tab-content ids inside each modal use that modal's id
@@ -179,21 +179,21 @@ def check_guideline(rel_path, prefix, slug_var, first_index):
             if c_pending and m_pending:
                 warn(f"{label}: {rid} shows 'Update in progress' instead of a date (placeholder - clear it when the update is published)")
         elif c_date_el:
-            mm = re.search(r"Updated\s+([A-Z][a-z]{2})\s+(\d{4})", text(c_date_el))
+            mm = re.search(r"^Evidence current to\s+([A-Z][a-z]{2})\s+(\d{4})$", text(c_date_el))
             if mm and mm.group(1) in ABBR:
                 c_date = f"{ABBR[mm.group(1)]} {mm.group(2)}"
             else:
-                err(f"{label}: {rid} card date not in 'Updated Mon YYYY' form: '{text(c_date_el)}'")
+                err(f"{label}: {rid} card date not in 'Evidence current to Mon YYYY' form: '{text(c_date_el)}'")
         else:
             err(f"{label}: {rid} card has no .card-updated date")
 
         m_date = None
         for span in mod.select(".card-updated"):
-            mm = re.search(r"Last updated:\s*([A-Z][a-z]+)\s+(\d{4})", text(span))
+            mm = re.search(r"^Evidence current to:\s*([A-Z][a-z]+)\s+(\d{4})$", text(span))
             if mm:
                 m_date = f"{mm.group(1)} {mm.group(2)}"
         if m_date is None and not m_pending:
-            err(f"{label}: {rid} modal footer has no 'Last updated: Month YYYY'")
+            err(f"{label}: {rid} modal footer has no 'Evidence current to: Month YYYY'")
         elif c_date and m_date != c_date:
             err(f"{label}: {rid} date mismatch - card '{c_date}' vs modal footer '{m_date}'")
 

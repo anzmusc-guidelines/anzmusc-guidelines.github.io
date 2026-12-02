@@ -76,7 +76,7 @@ Badge: `<span class="strength-badge strong-against">⊖⊖ Strong Recommendation
     </div>
     <div class="card-footer">
         <span class="card-link">View details <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg></span>
-        <span class="card-updated">Updated [Abbrev Month] [YYYY]</span>
+        <span class="card-updated">Evidence current to [Abbrev Month] [YYYY]</span>
     </div>
 </div>
 ```
@@ -229,7 +229,7 @@ Same as Adult IA but:
 
         <div class="modal-footer">
             <div class="modal-footer-left">
-                <span class="card-updated">Last updated: [Full Month YYYY]</span>
+                <span class="card-updated">Evidence current to: [Full Month YYYY]</span>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSevmap58hDjm9OAKdOB9gd1VSXUaRAIRn-q8XcYFgmwv2WczQ/viewform?usp=pp_url&entry.1797546299=[URL-ENCODED-REC-TITLE]" target="_blank" class="feedback-link">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z"/><path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z"/></svg>
                     Suggest feedback

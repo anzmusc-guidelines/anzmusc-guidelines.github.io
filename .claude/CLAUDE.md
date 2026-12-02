@@ -78,8 +78,9 @@ Each guideline page has a slug map (`window.adultSlugMap` / `window.jiaSlugMap`)
 
 ## Conventions worth remembering
 
-- **Dates:** card `Updated Mon YYYY`; modal footer `Last updated: Month YYYY`; Data tab updates
-  `Update N (Month YYYY)`. All three must agree. The date is the latest evidence-search month,
+- **Dates:** card `Evidence current to Mon YYYY`; modal footer `Evidence current to: Month YYYY`;
+  Data tab updates `Update N (Month YYYY)`. All three must agree. (Wording changed from
+  "Updated…" in Dec 2026 so the date reads as evidence currency, not a change to the rec.) The date is the latest evidence-search month,
   or the panel-meeting month for a new rec.
 - **What's New** changes only when a rec is new or its content/facts actually change — not for
   routine "no new evidence" rounds.
@@ -105,8 +106,10 @@ Ask Sam for these when a task needs them — don't guess:
 Most live in Sam's Google Drive folder "Guideline Website Working Documents":
 - Recommendation content (MAGICapp; Google Docs; `Adult Recommendations Text original build.xlsx`,
   `JIA_Guideline_Content_UPDATED.xlsx`) and panel lists (`Guideline Panellists.xlsx`, JIA docs)
-- Quarterly search-update sheets (e.g. `IA LGL Search Updates for website August 2026.xlsx`)
-- Adult Evidence Tables Google Doc `1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw` — Claude
+- Quarterly search-update sheets (e.g. `IA LGL Search Updates for website August 2026.xlsx`).
+  For JIA, Vanessa's `JIA LGL Search Updates for website.xlsx` is the working record of every
+  search (new rows highlighted green); the JIA Data tabs should match it exactly
+- Adult Evidence Tables Google Doc (Adult only; JIA has none) `1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw` — Claude
   can't edit Google Docs; give Sam/Vanessa paste-ready text
 - The feedback Google Forms (adding a rec to the dropdown is a manual step for Sam/Vanessa)
 
