@@ -23,7 +23,7 @@ Guideline pages (adult/index.html, jia/index.html):
   E  every rec id has a slug in the page's slug map, and every slug points at a real rec
   E  hero-badge recommendation count == number of cards
   W  latest "Update N (Month YYYY)" in the Data tab != card date
-     (expected for brand-new recs dated by panel month, e.g. rec-18 - see site-decisions.md)
+     (since Dec 2026 new recs are dated by their evidence search too, so this should not occur)
   W  Data-tab update numbers not sequential (Update 1, 2, 3 ...)
   E  modal MAGICapp link == the master list .claude/data/<adult|jia>-magicapp-urls.csv
   W  MAGICapp link is guideline-level rather than rec-specific
@@ -207,6 +207,12 @@ def check_guideline(rel_path, prefix, slug_var, first_index):
                 mm = re.search(r"Update\s+(\d+)\s*\(([A-Z][a-z]+)\s+(\d{4})\)", text(li))
                 if mm:
                     updates.append((int(mm.group(1)), f"{mm.group(2)} {mm.group(3)}"))
+            if not updates:
+                for li in data_tab.select("ul.evidence-list li"):
+                    mm = re.search(r"Initial Evidence Synthesis\s*\(([A-Z][a-z]+)\s+(\d{4})\)", text(li))
+                    if mm and c_date and f"{mm.group(1)} {mm.group(2)}" != c_date:
+                        err(f"{label}: {rid} has no updates yet, so its date should be the Initial Evidence "
+                            f"Synthesis month '{mm.group(1)} {mm.group(2)}', not '{c_date}'")
             if updates:
                 ns = [u[0] for u in updates]
                 if ns != list(range(1, len(ns) + 1)):

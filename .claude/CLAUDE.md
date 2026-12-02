@@ -81,7 +81,7 @@ Each guideline page has a slug map (`window.adultSlugMap` / `window.jiaSlugMap`)
 - **Dates:** card `Evidence current to Mon YYYY`; modal footer `Evidence current to: Month YYYY`;
   Data tab updates `Update N (Month YYYY)`. All three must agree. (Wording changed from
   "Updated…" in Dec 2026 so the date reads as evidence currency, not a change to the rec.) The date is the latest evidence-search month,
-  or the panel-meeting month for a new rec.
+  including for a new rec (its Initial Evidence Synthesis month, not the panel-meeting month).
 - **What's New** changes only when a rec is new or its content/facts actually change — not for
   routine "no new evidence" rounds.
 - **Adult page is the reference standard**; make JIA consistent with it, not the reverse.

@@ -34,10 +34,6 @@ by design. Verify against these before changing.
   are valid equivalents of the numeric `10522` / `/section/` form (just as the Adult guideline is
   both `11207` and `LqRV3n`). The site uses the numeric `10522/section/…` form consistently for JIA.
 
-- **Adult rec-18 card date does not match its Data tab** *(known quirk)*
-  rec-18 (HCQ retinopathy screening) is dated by its development month, which is later than its
-  initial evidence synthesis. `verify_site.py` may warn about it; this is expected.
-
 - **JIA card categories are shortened forms of the modal categories** *(noted 4 Nov 2026)*
   e.g. card "Non-pharmacological" vs modal "Non-pharmacological interventions for JIA". Intentional
   for card space; `verify_site.py` accepts one containing the other.
@@ -182,6 +178,9 @@ by design. Verify against these before changing.
   and "Updated" made routine no-new-evidence rounds look like changes to the recommendation. Real
   changes are shown separately (Recommendation History, `.section-updated` tags, Living Updates,
   What's New), and those keep the word "Updated". `verify_site.py` enforces the new wording.
+  New recommendations are now dated by their Initial Evidence Synthesis month, not the panel-meeting
+  month (Sam, 2 Dec 2026), so the label never overstates how recent the evidence is. This moved Adult
+  rec-18 from Mar 2026 to Oct 2025 and retired the old "rec-18 date mismatch" known quirk.
 
 - **What's New entries are removed once a recommendation is about 6 months old** *(15 Nov 2026)*
   A "New recommendation" entry stays on the gateway `index.html` What's New list and in the

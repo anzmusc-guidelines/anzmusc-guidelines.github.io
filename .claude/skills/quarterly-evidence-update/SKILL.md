@@ -28,7 +28,7 @@ Every evidence search update touches **up to five locations**, all of which must
 | **Living Updates section** | New `update-entry` block (if applicable) |
 | **What's New section** | Gateway panel entry (only if recommendation text or factual content changed) |
 
-> **Key rule from project conventions:** The "Evidence current to" date on cards/modals = the month of the latest evidence search, or the recommendation development month for new recommendations. Card, modal footer, and Data tab must always be consistent with each other.
+> **Key rule from project conventions:** The "Evidence current to" date on cards/modals = the month of the latest evidence search (for a new recommendation with no updates yet, its Initial Evidence Synthesis month). Card, modal footer, and Data tab must always be consistent with each other.
 
 ---
 
