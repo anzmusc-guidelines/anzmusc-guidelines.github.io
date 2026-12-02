@@ -16,14 +16,14 @@ Guideline pages (adult/index.html, jia/index.html):
   E  no two cards open the same modal; no duplicate modal ids; no orphan modals
   E  recommendation ids form a contiguous sequence (rec-0.. / jia-rec-1..)
   E  card category ~ modal category (one contains the other); card title ~ modal title
-  E  card "Updated Mon YYYY" == modal footer "Last updated: Month YYYY"
+  E  card "Evidence current to Mon YYYY" == modal footer "Evidence current to: Month YYYY"
      (or BOTH read "Update in progress" via .card-updated-pending - the placeholder used
       while a living NMA update is being finalised; see site-decisions.md)
   E  switchTab() calls and tab-content ids inside each modal use that modal's id
   E  every rec id has a slug in the page's slug map, and every slug points at a real rec
   E  hero-badge recommendation count == number of cards
   W  latest "Update N (Month YYYY)" in the Data tab != card date
-     (expected for brand-new recs dated by panel month, e.g. rec-18 - see site-decisions.md)
+     (since Dec 2026 new recs are dated by their evidence search too, so this should not occur)
   W  Data-tab update numbers not sequential (Update 1, 2, 3 ...)
   E  modal MAGICapp link == the master list .claude/data/<adult|jia>-magicapp-urls.csv
   W  MAGICapp link is guideline-level rather than rec-specific
@@ -179,21 +179,21 @@ def check_guideline(rel_path, prefix, slug_var, first_index):
             if c_pending and m_pending:
                 warn(f"{label}: {rid} shows 'Update in progress' instead of a date (placeholder - clear it when the update is published)")
         elif c_date_el:
-            mm = re.search(r"Updated\s+([A-Z][a-z]{2})\s+(\d{4})", text(c_date_el))
+            mm = re.search(r"^Evidence current to\s+([A-Z][a-z]{2})\s+(\d{4})$", text(c_date_el))
             if mm and mm.group(1) in ABBR:
                 c_date = f"{ABBR[mm.group(1)]} {mm.group(2)}"
             else:
-                err(f"{label}: {rid} card date not in 'Updated Mon YYYY' form: '{text(c_date_el)}'")
+                err(f"{label}: {rid} card date not in 'Evidence current to Mon YYYY' form: '{text(c_date_el)}'")
         else:
             err(f"{label}: {rid} card has no .card-updated date")
 
         m_date = None
         for span in mod.select(".card-updated"):
-            mm = re.search(r"Last updated:\s*([A-Z][a-z]+)\s+(\d{4})", text(span))
+            mm = re.search(r"^Evidence current to:\s*([A-Z][a-z]+)\s+(\d{4})$", text(span))
             if mm:
                 m_date = f"{mm.group(1)} {mm.group(2)}"
         if m_date is None and not m_pending:
-            err(f"{label}: {rid} modal footer has no 'Last updated: Month YYYY'")
+            err(f"{label}: {rid} modal footer has no 'Evidence current to: Month YYYY'")
         elif c_date and m_date != c_date:
             err(f"{label}: {rid} date mismatch - card '{c_date}' vs modal footer '{m_date}'")
 
@@ -207,6 +207,12 @@ def check_guideline(rel_path, prefix, slug_var, first_index):
                 mm = re.search(r"Update\s+(\d+)\s*\(([A-Z][a-z]+)\s+(\d{4})\)", text(li))
                 if mm:
                     updates.append((int(mm.group(1)), f"{mm.group(2)} {mm.group(3)}"))
+            if not updates:
+                for li in data_tab.select("ul.evidence-list li"):
+                    mm = re.search(r"Initial Evidence Synthesis\s*\(([A-Z][a-z]+)\s+(\d{4})\)", text(li))
+                    if mm and c_date and f"{mm.group(1)} {mm.group(2)}" != c_date:
+                        err(f"{label}: {rid} has no updates yet, so its date should be the Initial Evidence "
+                            f"Synthesis month '{mm.group(1)} {mm.group(2)}', not '{c_date}'")
             if updates:
                 ns = [u[0] for u in updates]
                 if ns != list(range(1, len(ns) + 1)):

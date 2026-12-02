@@ -66,7 +66,8 @@ These may be provided in a separate document (Google Doc or uploaded file). If r
 
 **D. Dates & Panel**
 - [ ] Panel meeting date (full date, e.g. "6 March 2026")
-- [ ] Development month/year (= panel meeting month for new recs — used as "Updated" date)
+- [ ] Development month/year (panel meeting month — used in What's New / feedback form, **not** as the card date)
+- [ ] Initial Evidence Synthesis month/year (used as the "Evidence current to" date)
 - [ ] Panel members list with titles and roles
 
 **E. Links**
@@ -314,12 +315,12 @@ Modals are placed after the closing `</main>` tag and before the `<footer>`, in 
 
 ---
 
-## Step 7: "Updated" date for new recommendations
+## Step 7: "Evidence current to" date for new recommendations
 
-For new recommendations, the card and modal "Updated" date = the **month of recommendation development** (i.e. the panel meeting month), not an evidence search date.
+For new recommendations, the card and modal "Evidence current to" date = the **month of the Initial Evidence Synthesis** shown on the Data tab, not the panel-meeting month (Sam, Dec 2026). The panel-meeting month is only used where the text describes the meeting (What's New, Recommendation History, More Info). `verify_site.py` errors if they differ.
 
-- Card: `<span class="card-updated">Updated [Abbrev Month] [YYYY]</span>`
-- Modal footer: `<span class="card-updated">Last updated: [Full Month] [YYYY]</span>`
+- Card: `<span class="card-updated">Evidence current to [Abbrev Month] [YYYY]</span>`
+- Modal footer: `<span class="card-updated">Evidence current to: [Full Month] [YYYY]</span>`
 
 ---
 
@@ -362,7 +363,7 @@ This checks the **whole page**, not just the new recommendation: every card's `o
 
 It exists because of a real bug: a one-character typo put `openModal('rec-18')` on the lab-monitoring card, so clicking rec-10 opened rec-18. That kind of error is invisible when you look only at the new rec.
 
-If any **ERROR** is reported, **stop and fix before committing**, and tell Sam what was wrong. **WARNINGS** are often known items (e.g. guideline-level MAGICapp links; rec-18's card date not matching its Data tab — see `.claude/site-decisions.md`); mention any new ones.
+If any **ERROR** is reported, **stop and fix before committing**, and tell Sam what was wrong. **WARNINGS** are often known items (e.g. guideline-level MAGICapp links; the Adult rec-0/rec-2 'Update in progress' placeholders); mention any new ones.
 
 ### 9.1 Manual card & modal checks
 

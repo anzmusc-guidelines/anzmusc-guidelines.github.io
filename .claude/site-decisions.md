@@ -34,10 +34,6 @@ by design. Verify against these before changing.
   are valid equivalents of the numeric `10522` / `/section/` form (just as the Adult guideline is
   both `11207` and `LqRV3n`). The site uses the numeric `10522/section/…` form consistently for JIA.
 
-- **Adult rec-18 card date does not match its Data tab** *(known quirk)*
-  rec-18 (HCQ retinopathy screening) is dated by its development month, which is later than its
-  initial evidence synthesis. `verify_site.py` may warn about it; this is expected.
-
 - **JIA card categories are shortened forms of the modal categories** *(noted 4 Nov 2026)*
   e.g. card "Non-pharmacological" vs modal "Non-pharmacological interventions for JIA". Intentional
   for card space; `verify_site.py` accepts one containing the other.
@@ -165,8 +161,8 @@ by design. Verify against these before changing.
   of a date, plus a one-line `.pending-note` in the modal footer. Rationale: a 2021/2022 date on a
   living guideline reads as neglect when the work is actually under way. Both card and modal must
   carry the badge (verify_site.py errors if only one does, and warns while it is in place). To
-  clear it, follow the `quarterly-evidence-update` skill: restore `Updated Mon YYYY` /
-  `Last updated: Month YYYY` and delete the `.pending-note`.
+  clear it, follow the `quarterly-evidence-update` skill: restore `Evidence current to Mon YYYY` /
+  `Evidence current to: Month YYYY` and delete the `.pending-note`.
 
 - **Adult card order follows the treatment pathway, not id order** *(8 Nov 2026)*
   The first row of the Adult grid is `rec-0` (initial DMARD therapy) → `rec-2` (choice of DMARD after
@@ -175,6 +171,16 @@ by design. Verify against these before changing.
   bDMARD inadequate responders. Only the card markup was moved; ids, slugs, modals, MAGICapp URLs
   and deep links are unchanged, so nothing linking to `#rec-1`/`#rec-2` breaks. Card order in the
   grid is independent of id order (ids are never renumbered — too many things link to them).
+
+- **Card and modal dates read "Evidence current to", not "Updated"** *(2 Dec 2026)*
+  Vanessa's suggestion, agreed by Sam, applied to both guidelines: card `Evidence current to Mon YYYY`,
+  modal footer `Evidence current to: Month YYYY`. Rationale: the date is the latest evidence search,
+  and "Updated" made routine no-new-evidence rounds look like changes to the recommendation. Real
+  changes are shown separately (Recommendation History, `.section-updated` tags, Living Updates,
+  What's New), and those keep the word "Updated". `verify_site.py` enforces the new wording.
+  New recommendations are now dated by their Initial Evidence Synthesis month, not the panel-meeting
+  month (Sam, 2 Dec 2026), so the label never overstates how recent the evidence is. This moved Adult
+  rec-18 from Mar 2026 to Oct 2025 and retired the old "rec-18 date mismatch" known quirk.
 
 - **What's New entries are removed once a recommendation is about 6 months old** *(15 Nov 2026)*
   A "New recommendation" entry stays on the gateway `index.html` What's New list and in the
@@ -239,7 +245,7 @@ by design. Verify against these before changing.
   an Adult recommendation needs it.
 
 *(Established conventions already documented in the skill files — clinical-content fidelity/verbatim
-reproduction, the "Updated" dating convention, What's New vs Living Updates usage, Adult page as the
+reproduction, the "Evidence current to" dating convention, What's New vs Living Updates usage, Adult page as the
 reference standard, DOI-preferred reference hyperlinks, rec-specific MAGICapp deep-links — are not
 repeated here; the skill files remain the source of truth for those.)*
 
