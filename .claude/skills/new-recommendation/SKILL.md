@@ -387,7 +387,7 @@ If any **ERROR** is reported, **stop and fix before committing**, and tell Sam w
 - [ ] Deep-link mapping added in script block
 - [ ] Panellists page: new members added, all members' rec lists updated
 - [ ] Abbreviations page: new abbreviations added in alphabetical order
-- [ ] Evidence Tables Google Doc entry provided
+- [ ] Evidence Tables Google Doc entry added
 - [ ] Google Form dropdown update flagged as manual to-do
 - [ ] Recommendation count updated: hero badge on guideline page, gateway page pathway card
 - [ ] About section text updated (if guideline scope expanded)
@@ -482,7 +482,7 @@ Add an entry for the new recommendation's PICO in the `Adult_Guideline_Evidence_
 Initial Evidence Synthesis ([Month Year]) - please click **HERE** [linked to Google Drive URL]
 ```
 
-Claude cannot directly edit Google Docs — provide the exact text for Sam/Vanessa to paste.
+Make the edit with the Google Docs connector (see Step 10 of the `quarterly-evidence-update` skill for how). If the connector is not available, ask Sam to turn it on; give paste-ready text only if he prefers that.
 
 ## Step 16: Update recommendation count
 
@@ -495,7 +495,7 @@ Update the recommendation count in **three places**:
 
 1. Re-run `python3 .claude/scripts/verify_site.py` — must report no errors.
 2. Commit on the branch and open a pull request against `main`. **Never push to `main` directly** — GitHub Pages publishes it straight to livingguidelines.org.
-3. In the PR description, list: pages changed; anything you deviated from the source text or skill on (and why); manual to-dos for Sam/Vanessa (Google Form dropdown, Evidence Tables doc, COI links, headshots).
+3. In the PR description, list: pages changed; anything you deviated from the source text or skill on (and why); manual to-dos for Sam/Vanessa (Google Form dropdown, COI links, headshots).
 
 ---
 

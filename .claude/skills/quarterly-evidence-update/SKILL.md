@@ -246,13 +246,36 @@ If no `whats-new-item` exists yet for this recommendation, add one following the
 
 ---
 
+## Step 10: Adult only - update the Evidence Tables Google Doc
+
+The `Adult_Guideline_Evidence_Tables` Google Doc (`1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw`) mirrors the Adult Data
+tabs, one bulleted list per PICO. Sam wants it kept in step with the website (decided 5 Dec 2026; it may be retired
+later). Do it in the same session as the website change, with the **Google Docs connector**
+(`read_doc` / `update_doc`) - load the `google-workspace` skill and its `references/docs.md` first. If the connector
+is not available, ask Sam to turn it on rather than handing over paste-ready text.
+
+- Add each new entry as a new bullet at the end of that PICO's existing list (insert `\n<entry>` at the last bullet's
+  `endIndex - 1`), so it joins the same list. Copy the text style of the item above; links on `HERE` copy the style
+  of an existing linked `HERE` in the doc.
+- Wording: `Update N (Month YYYY) - no new evidence`, or
+  `Update N (Month YYYY) - (new evidence, no change to recommendation) please click HERE` with `HERE` linked to the
+  same Drive file as the Data tab. Keep "no new trials" where that PICO already uses it.
+- PICO -> rec: 1=rec-5, 2=rec-7, 3=rec-6, 4=rec-12, 5=rec-13, 6=rec-14, 8=rec-15, 9=rec-16, 10=rec-17, 11=rec-9,
+  13=rec-0, 15=rec-2, 16=rec-1, 17=rec-11, 18=rec-3, 19=rec-4, 20=rec-8, 21=rec-10, 22=rec-18.
+- Send one guarded batch (`writeControl.requiredRevisionId`), highest index first, then read the doc again and check
+  that every PICO's "Update N (Month YYYY)" list matches its Data tab exactly. Report any mismatch to Sam.
+- Known leftovers not to "fix" without Sam: PICO 21 Update 1 has a stray link on the "1" (to the search-updates
+  sheet); PICO 6 Update 4 reads "please click HERE" with no link (the website shows it as no new evidence).
+
+---
+
 ## Core principles to never violate
 
 1. **Never modify original panel rationale language** (except to install new wording from a panel re-deliberation, after archiving - see the fifth outcome above). The Living Updates system exists precisely to preserve the historical accuracy of what the panel said at the time. New context goes in Living Updates blocks — not edits to existing rationale text.
 
 2. **Card date, modal footer date, and Data tab must always be consistent.** After any update, verify all three show the same month/year (card uses abbreviated month, modal uses full month name).
 
-3. **The Data tab evidence list is append-only.** Never remove or alter existing entries. Always add new ones at the bottom of the list.
+3. **The Data tab evidence list is append-only.** Never remove or alter existing entries. Always add new ones at the bottom of the list. The one exception is a correction Vanessa asks for in her search-update summary (e.g. Dec 2026: a missed Aug 2025 search for rec-1, so Update 5 onwards was renumbered) - make it on the website and in the Evidence Tables doc, and say so in the PR's "Notes for Sam".
 
 4. **Match the phrasing style of the existing recommendation.** Some use "no new evidence", some use "no new trials" — use whatever is already established for that specific recommendation's evidence list.
 
@@ -270,4 +293,4 @@ If no `whats-new-item` exists yet for this recommendation, add one following the
 - [ ] Original panel language untouched
 - [ ] `verify_site.py` passes with no errors
 - [ ] Changes on a branch with a PR opened — not pushed to `main`
-- [ ] Adult only: Evidence Tables Google Doc updated (Sam/Vanessa — manual step; Doc ID: `1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw`). JIA has no Google Doc — Vanessa's `JIA LGL Search Updates for website.xlsx` is the record; match it exactly
+- [ ] Adult only: Evidence Tables Google Doc updated by Claude via the Google Docs connector and checked against the Data tabs (Step 10; Doc ID: `1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw`). JIA has no Google Doc — Vanessa's `JIA LGL Search Updates for website.xlsx` is the record; match it exactly

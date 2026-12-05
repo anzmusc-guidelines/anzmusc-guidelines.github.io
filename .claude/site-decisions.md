@@ -244,6 +244,12 @@ by design. Verify against these before changing.
   The CSS for these pieces is in `jia/index.html` only so far - copy it (teal variables) the first time
   an Adult recommendation needs it.
 
+- **Adult Evidence Tables Google Doc is kept in step by Claude, for now** *(5 Dec 2026)*
+  The doc duplicates the Adult Data tabs and had fallen several rounds behind when updated by hand. Sam connected the
+  Google Docs connector; Claude now updates it in the same session as each evidence round and checks it against the
+  Data tabs (`quarterly-evidence-update` Step 10). Sam expects to retire the doc eventually, but keeps it while Vanessa
+  may use it for cross-checking. Brought fully up to date on 5 Dec 2026.
+
 *(Established conventions already documented in the skill files — clinical-content fidelity/verbatim
 reproduction, the "Evidence current to" dating convention, What's New vs Living Updates usage, Adult page as the
 reference standard, DOI-preferred reference hyperlinks, rec-specific MAGICapp deep-links — are not

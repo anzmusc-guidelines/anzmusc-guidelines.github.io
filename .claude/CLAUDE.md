@@ -110,13 +110,13 @@ Most live in Sam's Google Drive folder "Guideline Website Working Documents":
   For JIA, Vanessa's `JIA LGL Search Updates for website.xlsx` is the working record of every
   search (new rows highlighted green); the JIA Data tabs should match it exactly
 - Adult Evidence Tables Google Doc (Adult only; JIA has none) `1o9ncE6gWrJWJylOAXFOqd1nxLZzEz1jZFkjGs8ysMfw` — Claude
-  can't edit Google Docs; give Sam/Vanessa paste-ready text
+  keeps it in step with the Adult Data tabs through the Google Docs connector (`quarterly-evidence-update` Step 10)
 - The feedback Google Forms (adding a rec to the dropdown is a manual step for Sam/Vanessa)
 
 ## Open backlog (as of Nov 2026)
 
-- Evidence-search round(s) since Jun 2026 (Adult) / Feb 2026 (JIA) still to be recorded — waiting on
-  Vanessa's search-update summary
+- Adult evidence searches recorded to Nov 2026 (5 Dec 2026). Adult rec-5 and rec-9 are marked "Update in
+  progress" in Vanessa's sheet; Sam chose not to show a badge on them — record their next round when it arrives
 - Adult rec-0 and rec-2 show an "Update in progress" badge pending living-NMA updates after the next
   panel meeting; the Thomas 2026 Cochrane NMA (CD013562.pub2) is to be linked from rec-2 then
 - 10 of 50 panellist headshots still outstanding (Vanessa collecting)
